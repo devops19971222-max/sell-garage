@@ -1,0 +1,9 @@
+/* Barrel: re-exports partials in original order */
+@import "./backoffice/shell.css";
+@import "./backoffice/surfaces.css";
+@import "./backoffice/catalog.css";
+@import "./backoffice/tables.css";
+@import "./backoffice/auth.css";
+@import "./backoffice/dashboard.css";
+@import "./backoffice/material-rules.css";
+@import "./backoffice/vivid-glass.css";

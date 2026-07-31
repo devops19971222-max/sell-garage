@@ -1,0 +1,278 @@
+/* ------------------------------------------------------------------ */
+/* Contact page — follows portal light / dark theme tokens            */
+/* ------------------------------------------------------------------ */
+
+.portal-contact-section {
+  --portal-contact-bg: var(--portal-bg);
+  --portal-contact-surface: var(--portal-surface);
+  --portal-contact-input-bg: var(--portal-bg-muted);
+  --portal-contact-text: var(--portal-text);
+  --portal-contact-text-muted: var(--portal-text-muted);
+  --portal-contact-border: var(--portal-border);
+  --portal-contact-accent: var(--portal-accent);
+  --portal-contact-accent-hover: var(--portal-accent-hover);
+  --portal-contact-icon-border: color-mix(in srgb, var(--portal-accent) 45%, var(--portal-border));
+  --portal-contact-icon-bg: color-mix(in srgb, var(--portal-accent-soft) 55%, var(--portal-surface));
+  --portal-contact-focus-ring: color-mix(in srgb, var(--portal-accent) 22%, transparent);
+  --portal-contact-error: #b42318;
+
+  background: var(--portal-contact-bg);
+  color: var(--portal-contact-text);
+  min-height: calc(100vh - var(--portal-header-height));
+}
+
+html[data-portal-theme="dark"] .portal-contact-section {
+  --portal-contact-error: #fda4af;
+}
+
+.portal-contact-inner {
+  display: grid;
+  gap: 3rem;
+}
+
+.portal-contact-page-header {
+  max-width: 42rem;
+}
+
+.portal-contact-page-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--portal-contact-text);
+}
+
+.portal-contact-page-lead {
+  margin: 1rem 0 0;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--portal-contact-text-muted);
+}
+
+.portal-contact-layout {
+  display: grid;
+  align-items: start;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .portal-contact-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 4rem;
+  }
+}
+
+.portal-contact-info-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--portal-contact-text);
+}
+
+.portal-contact-details {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.portal-contact-detail {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.portal-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--portal-contact-icon-border);
+  background: var(--portal-contact-icon-bg);
+  color: var(--portal-contact-accent);
+}
+
+.portal-contact-detail-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--portal-contact-text);
+}
+
+.portal-contact-detail-text {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--portal-contact-text-muted);
+}
+
+.portal-contact-detail-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--portal-contact-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.portal-contact-detail-link:hover {
+  color: var(--portal-contact-accent);
+}
+
+.portal-contact-map {
+  margin-top: 2rem;
+  overflow: hidden;
+  height: 16rem;
+  border-radius: 1rem;
+  border: 1px solid var(--portal-contact-border);
+  background: var(--portal-contact-surface);
+}
+
+@media (min-width: 768px) {
+  .portal-contact-map {
+    height: 18rem;
+  }
+}
+
+.portal-contact-form-card {
+  border-radius: 1rem;
+  border: 1px solid var(--portal-contact-border);
+  background: var(--portal-contact-surface);
+  box-shadow: var(--portal-shadow-sm);
+  padding: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .portal-contact-form-card {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.portal-contact-form-title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--portal-contact-text);
+}
+
+.portal-contact-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 640px) {
+  .portal-contact-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 1.25rem;
+  }
+}
+
+.portal-contact-field-span-2 {
+  grid-column: 1 / -1;
+}
+
+.portal-contact-form .portal-field {
+  min-width: 0;
+}
+
+.portal-contact-form .portal-field-error-slot {
+  min-height: 1.25rem;
+}
+
+.portal-contact-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--portal-contact-text);
+}
+
+.portal-contact-input {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--portal-contact-border);
+  background: var(--portal-contact-input-bg);
+  padding: 0.7rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--portal-contact-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.portal-contact-input::placeholder {
+  color: color-mix(in srgb, var(--portal-contact-text-muted) 85%, transparent);
+}
+
+.portal-contact-input:focus {
+  border-color: var(--portal-contact-accent);
+  box-shadow: 0 0 0 2px var(--portal-contact-focus-ring);
+}
+
+.portal-contact-input.is-readonly {
+  opacity: 0.82;
+  cursor: default;
+}
+
+.portal-contact-select {
+  appearance: none;
+  background-color: var(--portal-contact-input-bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--portal-contact-text-muted) 50%),
+    linear-gradient(135deg, var(--portal-contact-text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.1rem) calc(50% + 0.15rem),
+    calc(100% - 0.8rem) calc(50% + 0.15rem);
+  background-size: 0.35rem 0.35rem, 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+.portal-contact-select option {
+  background: var(--portal-contact-surface);
+  color: var(--portal-contact-text);
+}
+
+.portal-contact-submit-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 0.625rem;
+  background: var(--portal-contact-accent);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.portal-contact-submit-btn:hover:not(:disabled) {
+  background: var(--portal-contact-accent-hover);
+  transform: translateY(-1px);
+}
+
+.portal-contact-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.portal-contact-section .portal-field-error {
+  color: var(--portal-contact-error);
+}
+
+.portal-contact-section .portal-form-error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--portal-contact-error);
+}

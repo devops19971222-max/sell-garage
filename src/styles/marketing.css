@@ -1,0 +1,80 @@
+/* ------------------------------------------------------------------ */
+/* Scroll / load reveal for landing sections                           */
+/* ------------------------------------------------------------------ */
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal {
+  animation: section-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-1 {
+  animation-delay: 0.08s;
+}
+.reveal-2 {
+  animation-delay: 0.16s;
+}
+.reveal-3 {
+  animation-delay: 0.24s;
+}
+.reveal-4 {
+  animation-delay: 0.32s;
+}
+
+/* Product line card image zoom + overlay */
+.showcase-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.showcase-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Numbered step ring */
+.step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent-lt);
+  background: rgba(224, 107, 46, 0.12);
+  border: 1px solid rgba(224, 107, 46, 0.35);
+  box-shadow: inset 0 0 16px -6px rgba(224, 107, 46, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal,
+  .spin-rig span,
+  .spin-rig span:nth-child(3) {
+    animation: none;
+  }
+}
+

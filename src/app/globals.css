@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@import "../styles/foundation.css";
+@import "../styles/backoffice.css";
+@import "../styles/backoffice-theme.css";
+@import "../styles/calculator.css";
+@import "../styles/admin-utilities.css";
+@import "../styles/shared-ui.css";
+@import "../styles/configurator.css";
+@import "../styles/marketing.css";
+@import "../styles/portal.css";
+@import "../styles/portal-builder.css";
+@import "../styles/backoffice-select.css";

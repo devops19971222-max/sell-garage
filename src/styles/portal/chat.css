@@ -1,0 +1,1184 @@
+/* ------------------------------------------------------------------ */
+/* Profile messages + shared live chat — Project desk                 */
+/* ------------------------------------------------------------------ */
+
+/* ---- Empty state ------------------------------------------------- */
+
+.portal-profile-messages-empty {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 0.5rem 0;
+}
+
+.portal-profile-messages-empty-card {
+  width: 100%;
+  max-width: 32rem;
+  border: 1px solid color-mix(in srgb, var(--portal-border) 85%, transparent);
+  border-radius: 1rem;
+  padding: 1.65rem 1.4rem;
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--portal-accent-soft, var(--portal-bg-muted)) 45%, var(--portal-surface)) 0%,
+      var(--portal-surface) 70%
+    );
+  box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--portal-text) 28%, transparent);
+}
+
+.portal-profile-messages-empty-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--portal-text);
+}
+
+.portal-profile-messages-empty-card .portal-profile-content-lead {
+  margin: 0 0 1.15rem;
+  max-width: 28rem;
+}
+
+/* ---- Shell ------------------------------------------------------- */
+
+.portal-profile-messages {
+  display: grid;
+  gap: 1.15rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portal-profile-messages-intro {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 42rem;
+  min-width: 0;
+}
+
+.portal-profile-messages-intro-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--portal-text);
+}
+
+.portal-profile-messages-lead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--portal-text-muted);
+}
+
+.portal-profile-messages-layout {
+  position: relative;
+  display: grid;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  height: min(72dvh, 40rem);
+  min-height: min(72dvh, 40rem);
+  max-height: min(72dvh, 40rem);
+  border: 1px solid color-mix(in srgb, var(--portal-border) 80%, transparent);
+  border-radius: 1.1rem;
+  background: var(--portal-surface);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--portal-text) 32%, transparent);
+}
+
+/* Mobile: Inquiry Subject (~half width) overlays chat; blur only on remaining chat */
+.portal-profile-messages-layout.is-list-view .portal-profile-messages-panel {
+  display: flex;
+  pointer-events: none;
+}
+
+.portal-profile-messages-list-dismiss {
+  display: none;
+}
+
+.portal-profile-messages-layout.is-list-view .portal-profile-messages-list-dismiss {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  display: block;
+  width: auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--portal-surface) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(0.7);
+  -webkit-backdrop-filter: blur(14px) saturate(0.7);
+}
+
+.portal-profile-messages-layout.is-thread-view .portal-profile-messages-list {
+  display: none;
+}
+
+.portal-profile-messages-layout.is-list-view .portal-profile-messages-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  width: 50%;
+  max-width: 50%;
+  height: 100%;
+  min-height: 0;
+  border-right: 1px solid color-mix(in srgb, var(--portal-border) 75%, transparent);
+  box-shadow: 8px 0 24px -16px color-mix(in srgb, var(--portal-text) 35%, transparent);
+}
+
+@container profile (min-width: 48rem) {
+  .portal-profile-messages-layout {
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+    min-height: 50rem;
+    max-height: 50rem;
+    height: 50rem;
+  }
+
+  .portal-profile-messages-layout.is-list-view .portal-profile-messages-panel,
+  .portal-profile-messages-layout.is-thread-view .portal-profile-messages-list {
+    display: flex;
+  }
+
+  .portal-profile-messages-layout.is-list-view .portal-profile-messages-panel {
+    pointer-events: auto;
+  }
+
+  .portal-profile-messages-layout.is-list-view .portal-profile-messages-list-dismiss {
+    display: none;
+  }
+
+  .portal-profile-messages-layout.is-list-view .portal-profile-messages-list {
+    position: static;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    z-index: auto;
+    display: flex;
+    width: auto;
+    max-width: none;
+    height: auto;
+    border-right: 1px solid color-mix(in srgb, var(--portal-border) 75%, transparent);
+    box-shadow: none;
+  }
+}
+
+@container profile (min-width: 60rem) {
+  .portal-profile-messages-layout {
+    grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 1024px) {
+    .portal-profile-messages-layout {
+      grid-template-columns: minmax(14rem, 17.5rem) minmax(0, 1fr);
+      min-height: 50rem;
+      max-height: 50rem;
+      height: 50rem;
+    }
+
+    .portal-profile-messages-layout.is-list-view .portal-profile-messages-panel,
+    .portal-profile-messages-layout.is-thread-view .portal-profile-messages-list {
+      display: flex;
+    }
+
+    .portal-profile-messages-layout.is-list-view .portal-profile-messages-panel {
+      pointer-events: auto;
+    }
+
+    .portal-profile-messages-layout.is-list-view .portal-profile-messages-list-dismiss {
+      display: none;
+    }
+
+    .portal-profile-messages-layout.is-list-view .portal-profile-messages-list {
+      position: static;
+      top: auto;
+      left: auto;
+      bottom: auto;
+      z-index: auto;
+      display: flex;
+      width: auto;
+      max-width: none;
+      height: auto;
+      border-right: 1px solid color-mix(in srgb, var(--portal-border) 75%, transparent);
+      box-shadow: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .portal-profile-messages-layout {
+      grid-template-columns: minmax(16rem, 19.5rem) minmax(0, 1fr);
+    }
+  }
+}
+
+/* ---- Thread list ------------------------------------------------- */
+
+.portal-profile-messages-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-right: none;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--portal-accent-soft, var(--portal-bg-muted)) 35%, var(--portal-bg-muted)) 0%,
+      color-mix(in srgb, var(--portal-bg-muted) 70%, var(--portal-surface)) 100%
+    );
+}
+
+@container profile (min-width: 48rem) {
+  .portal-profile-messages-list {
+    min-height: 0;
+    height: 100%;
+    border-right: 1px solid color-mix(in srgb, var(--portal-border) 75%, transparent);
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 1024px) {
+    .portal-profile-messages-list {
+      min-height: 0;
+      height: 100%;
+      border-right: 1px solid color-mix(in srgb, var(--portal-border) 75%, transparent);
+    }
+  }
+}
+
+.portal-profile-messages-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  padding: 1rem 1.05rem 0.7rem;
+}
+
+.portal-profile-messages-list-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--portal-text-muted);
+}
+
+.portal-profile-messages-list-count {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--portal-text-muted);
+}
+
+.portal-profile-messages-thread-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0.55rem 0.75rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--steel-lt) 45%, var(--portal-border)) transparent;
+}
+
+.portal-profile-messages-thread {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  background: transparent;
+  padding: 0.8rem 0.85rem;
+  color: var(--portal-text);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portal-profile-messages-thread:hover {
+    background: color-mix(in srgb, var(--portal-surface) 82%, transparent);
+    border-color: color-mix(in srgb, var(--portal-border) 70%, transparent);
+  }
+}
+
+.portal-profile-messages-thread:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--portal-accent) 45%, transparent);
+  outline-offset: 1px;
+}
+
+.portal-profile-messages-thread.is-active {
+  border-color: color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  background: var(--portal-surface);
+  box-shadow: 0 10px 22px -18px color-mix(in srgb, var(--portal-accent) 45%, transparent);
+}
+
+.portal-profile-messages-thread.is-unread:not(.is-active) {
+  background: color-mix(in srgb, var(--portal-accent-soft, var(--portal-bg-muted)) 55%, transparent);
+}
+
+.portal-profile-messages-thread-body {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.portal-profile-messages-thread-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.portal-profile-messages-thread-subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.portal-profile-messages-thread.is-unread .portal-profile-messages-thread-subject {
+  font-weight: 750;
+  color: var(--portal-text);
+}
+
+.portal-profile-messages-thread-dot {
+  flex-shrink: 0;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--portal-accent);
+}
+
+.portal-profile-messages-thread-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--portal-text-muted);
+}
+
+.portal-profile-messages-thread.is-unread .portal-profile-messages-thread-preview {
+  color: var(--portal-text);
+}
+
+.portal-profile-messages-thread-time {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--portal-text-muted);
+}
+
+/* ---- Chat panel -------------------------------------------------- */
+
+.portal-profile-messages-panel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      var(--portal-surface) 0%,
+      color-mix(in srgb, var(--portal-bg) 55%, var(--portal-surface)) 100%
+    );
+}
+
+@container profile (min-width: 48rem) {
+  .portal-profile-messages-panel {
+    min-height: 50rem;
+    max-height: 50rem;
+    height: 100%;
+  }
+}
+
+@container profile (min-width: 60rem) {
+  .portal-profile-messages-panel {
+    min-height: 50rem;
+    max-height: 50rem;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 1024px) {
+    .portal-profile-messages-panel {
+      min-height: 50rem;
+      max-height: 50rem;
+      height: 100%;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .portal-profile-messages-panel {
+      min-height: 50rem;
+      max-height: 50rem;
+    }
+  }
+}
+
+.portal-profile-messages-panel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--portal-border) 70%, transparent);
+  padding: 1rem 1.1rem;
+  background: color-mix(in srgb, var(--portal-surface) 92%, transparent);
+}
+
+@media (min-width: 640px) {
+  .portal-profile-messages-panel-header {
+    padding: 1.1rem 1.25rem;
+  }
+}
+
+.portal-profile-messages-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--portal-accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.portal-profile-messages-back svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@container profile (min-width: 48rem) {
+  .portal-profile-messages-back {
+    display: none;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 1024px) {
+    .portal-profile-messages-back {
+      display: none;
+    }
+  }
+}
+
+.portal-profile-messages-panel-header-copy {
+  min-width: 0;
+  width: 100%;
+}
+
+.portal-profile-messages-panel-header h2 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--portal-text);
+}
+
+.portal-profile-messages-panel-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-profile-messages-panel-idle {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 2.25rem 1.5rem;
+  background: transparent;
+}
+
+/* ---- Live chat --------------------------------------------------- */
+
+.inquiry-live-chat {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: min(40rem, 70dvh);
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 90% 55% at 50% 0%,
+      color-mix(in srgb, var(--portal-accent-soft, var(--portal-bg-muted)) 40%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--portal-bg) 78%, var(--portal-surface));
+}
+
+.portal-profile-messages-panel .inquiry-live-chat {
+  min-height: 0;
+}
+
+.admin-card .inquiry-live-chat {
+  --chat-bg: var(--surface-raised, #1c2228);
+  --chat-surface: var(--surface, #151a1f);
+  --chat-text: var(--paper, #f3f1ec);
+  --chat-text-muted: var(--muted, #7a848d);
+  --chat-border: color-mix(in srgb, var(--line, #2d353d) 88%, transparent);
+  --chat-accent: var(--accent, #e06b2e);
+  --chat-accent-lt: var(--accent-lt, #f0884a);
+  --chat-accent-dk: var(--accent-dk, #c4561f);
+  min-height: 18rem;
+  border: 1px solid var(--chat-border);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: var(--chat-bg);
+}
+
+.inquiry-live-chat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--portal-border) 65%, transparent);
+  padding: 0.6rem 1.1rem;
+  background: transparent;
+}
+
+@media (min-width: 640px) {
+  .inquiry-live-chat-toolbar {
+    padding: 0.65rem 1.25rem;
+  }
+}
+
+.admin-card .inquiry-live-chat-toolbar {
+  border-bottom-color: var(--chat-border);
+  background: color-mix(in srgb, var(--chat-surface) 88%, transparent);
+}
+
+.inquiry-live-chat-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--portal-text-muted);
+}
+
+.admin-card .inquiry-live-chat-subtitle {
+  color: var(--chat-text-muted);
+}
+
+.inquiry-live-chat-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--portal-text-muted);
+}
+
+.inquiry-live-chat-status-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--portal-text-muted) 70%, transparent);
+}
+
+.inquiry-live-chat-status.is-live {
+  color: color-mix(in srgb, var(--success, #3ecf8e) 70%, var(--portal-text));
+}
+
+.inquiry-live-chat-status.is-live .inquiry-live-chat-status-dot {
+  background: var(--success, #3ecf8e);
+}
+
+.admin-card .inquiry-live-chat-status {
+  color: var(--chat-text-muted);
+}
+
+.admin-card .inquiry-live-chat-status.is-live {
+  color: color-mix(in srgb, var(--success, #3ecf8e) 72%, var(--chat-text));
+}
+
+.inquiry-live-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 1.15rem 1rem 0.75rem;
+  min-width: 0;
+  min-height: 14rem;
+  max-height: min(52dvh, 36rem);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--steel-lt) 45%, var(--portal-border)) transparent;
+}
+
+@media (min-width: 640px) {
+  .inquiry-live-chat-messages {
+    padding: 1.35rem 1.35rem 0.85rem;
+    gap: 1rem;
+  }
+}
+
+.portal-profile-messages-panel .inquiry-live-chat-messages {
+  max-height: none;
+}
+
+.admin-card .inquiry-live-chat-messages {
+  gap: 0.85rem;
+  padding: 1.1rem 1.1rem 0.55rem;
+  max-height: min(46dvh, 22rem);
+  scrollbar-color: color-mix(in srgb, var(--steel-lt) 50%, var(--chat-border)) transparent;
+}
+
+@media (min-width: 768px) {
+  .admin-card .inquiry-live-chat-messages {
+    max-height: min(50dvh, 26rem);
+  }
+}
+
+.inquiry-live-chat-entry {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.inquiry-live-chat-day {
+  display: flex;
+  justify-content: center;
+}
+
+.inquiry-live-chat-day span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--portal-text-muted);
+}
+
+.admin-card .inquiry-live-chat-day span {
+  color: var(--chat-text-muted);
+}
+
+.inquiry-live-chat-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.inquiry-live-chat-row.is-mine {
+  justify-content: flex-end;
+}
+
+.inquiry-live-chat-row.is-theirs {
+  justify-content: flex-start;
+}
+
+.inquiry-live-chat-empty {
+  margin: auto;
+  max-width: 22rem;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--portal-text-muted);
+}
+
+.inquiry-live-chat-empty-figure {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  margin: auto;
+  max-width: 24rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.inquiry-live-chat-empty-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--portal-text);
+}
+
+.inquiry-live-chat-empty-figure p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--portal-text-muted);
+}
+
+.admin-card .inquiry-live-chat-empty,
+.admin-card .inquiry-live-chat-empty-figure p {
+  color: var(--chat-text-muted);
+}
+
+.admin-card .inquiry-live-chat-empty-title {
+  color: var(--chat-text);
+}
+
+.inquiry-live-chat-bubble {
+  min-width: 0;
+  max-width: min(78%, 28rem);
+  border-radius: 1rem;
+  padding: 0.75rem 0.95rem 0.8rem;
+}
+
+@media (max-width: 639px) {
+  .inquiry-live-chat-bubble {
+    max-width: 88%;
+    padding: 0.7rem 0.85rem 0.75rem;
+  }
+
+  /* Mobile typography: shrink labels/body slightly for better fit */
+  .portal-profile-messages-list-label {
+    font-size: 0.65rem;
+  }
+
+  .portal-profile-messages-list-count {
+    font-size: 0.67rem;
+  }
+
+  .portal-profile-messages-thread-subject {
+    font-size: 0.82rem;
+  }
+
+  .inquiry-live-chat-empty-title {
+    font-size: 0.86rem;
+  }
+
+  .inquiry-live-chat-empty-figure p {
+    font-size: 0.8rem;
+  }
+
+  .inquiry-live-chat-bubble-meta {
+    font-size: 0.62rem;
+  }
+
+  .inquiry-live-chat-bubble-body {
+    font-size: 0.82rem;
+  }
+
+  .inquiry-live-chat-error {
+    font-size: 0.72rem;
+  }
+
+  .inquiry-live-chat-send {
+    font-size: 0.82rem;
+  }
+}
+
+.inquiry-live-chat-bubble.is-mine {
+  border-bottom-right-radius: 0.35rem;
+  background: color-mix(in srgb, var(--portal-accent) 92%, var(--portal-text));
+  color: #fff;
+  box-shadow: 0 10px 22px -16px color-mix(in srgb, var(--portal-accent) 55%, transparent);
+}
+
+.inquiry-live-chat-bubble.is-theirs {
+  border-bottom-left-radius: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--portal-border) 75%, transparent);
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  box-shadow: 0 8px 18px -16px color-mix(in srgb, var(--portal-text) 28%, transparent);
+}
+
+.admin-card .inquiry-live-chat-bubble.is-theirs {
+  border-color: var(--chat-border);
+  background: var(--chat-surface);
+  color: var(--chat-text);
+}
+
+.admin-card .inquiry-live-chat-bubble.is-mine {
+  background: var(--chat-accent);
+}
+
+.inquiry-live-chat-bubble-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.28rem;
+  min-width: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.72;
+}
+
+.inquiry-live-chat-bubble-meta > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inquiry-live-chat-bubble-meta > span:last-child {
+  flex-shrink: 0;
+}
+
+.inquiry-live-chat-bubble-body {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.inquiry-live-chat-error {
+  margin: 0;
+  padding: 0 1.1rem 0.25rem;
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+/* ---- Composer ---------------------------------------------------- */
+
+.inquiry-live-chat-composer {
+  display: grid;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  min-width: 0;
+  border-top: 1px solid color-mix(in srgb, var(--portal-border) 65%, transparent);
+  padding: 0.9rem 1rem 1.05rem;
+  background: color-mix(in srgb, var(--portal-surface) 94%, transparent);
+}
+
+@media (min-width: 640px) {
+  .inquiry-live-chat-composer {
+    padding: 1rem 1.25rem 1.15rem;
+  }
+}
+
+.admin-card .inquiry-live-chat-composer {
+  border-top-color: var(--chat-border);
+  background: var(--chat-surface);
+}
+
+.inquiry-live-chat-input {
+  width: 100%;
+  resize: none;
+  min-height: 3rem;
+  max-height: 8rem;
+  border: 1px solid color-mix(in srgb, var(--portal-border) 80%, transparent);
+  border-radius: 0.9rem;
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  font-size: 1rem; /* avoid iOS zoom-on-focus */
+  line-height: 1.5;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--portal-text) 4%, transparent);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.inquiry-live-chat-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--portal-accent) 42%, var(--portal-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--portal-accent) 12%, transparent);
+}
+
+.admin-card .inquiry-live-chat-input {
+  border-color: var(--chat-border);
+  background: var(--chat-bg);
+  color: var(--chat-text);
+}
+
+.admin-card .inquiry-live-chat-input:focus {
+  border-color: color-mix(in srgb, var(--chat-accent) 55%, var(--chat-border));
+}
+
+.inquiry-live-chat-input::placeholder {
+  color: color-mix(in srgb, var(--portal-text-muted) 85%, transparent);
+}
+
+.admin-card .inquiry-live-chat-input::placeholder {
+  color: color-mix(in srgb, var(--chat-text-muted) 88%, transparent);
+}
+
+.inquiry-live-chat-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.inquiry-live-chat-composer-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 550;
+  color: var(--portal-text-muted);
+}
+
+.admin-card .inquiry-live-chat-composer-hint {
+  color: var(--chat-text-muted);
+}
+
+@media (max-width: 767px) {
+  .inquiry-live-chat-composer-hint {
+    display: none;
+  }
+
+  .inquiry-live-chat-composer-bar {
+    justify-content: flex-end;
+  }
+}
+
+.inquiry-live-chat-send {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-min);
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--portal-accent);
+  color: #fff;
+  padding: 0.55rem 1.15rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--portal-accent) 55%, transparent);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inquiry-live-chat-send:hover:not(:disabled) {
+    background: var(--portal-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .admin-card .inquiry-live-chat-send:hover:not(:disabled) {
+    background: var(--chat-accent-lt, var(--portal-accent-hover));
+  }
+}
+
+.admin-card .inquiry-live-chat-send {
+  background: var(--chat-accent);
+}
+
+.inquiry-live-chat-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---- Admin inquiry detail dialog (tablet / iPad) ----------------- */
+
+.portal-inquiry-detail-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(0.75rem, var(--safe-top)) max(0.75rem, var(--safe-right))
+    max(0.75rem, var(--safe-bottom)) max(0.75rem, var(--safe-left));
+}
+
+.portal-inquiry-detail-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--ink, #0c0f12) 70%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.portal-inquiry-detail-dialog {
+  position: relative;
+  display: flex;
+  width: min(100%, 48rem);
+  max-height: min(92dvh, 52rem);
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.55);
+}
+
+.portal-inquiry-detail-header {
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line, #2d353d) 60%, transparent);
+  padding: 1rem 1.15rem;
+}
+
+.portal-inquiry-detail-header-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.portal-inquiry-detail-header-copy {
+  min-width: 0;
+}
+
+.portal-inquiry-detail-eyebrow {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #7a848d);
+}
+
+.portal-inquiry-detail-title {
+  margin: 0.25rem 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--paper, #f3f1ec);
+}
+
+.portal-inquiry-detail-meta {
+  margin: 0.25rem 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--muted, #7a848d);
+}
+
+.portal-inquiry-detail-body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.15rem;
+}
+
+.portal-inquiry-detail-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .portal-inquiry-detail-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .portal-inquiry-detail-body {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .portal-inquiry-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.portal-inquiry-detail-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.portal-inquiry-detail-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #7a848d);
+}
+
+.portal-inquiry-detail-value {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--paper-dk, #a8b0b8);
+  overflow-wrap: anywhere;
+}
+
+.portal-inquiry-detail-chat {
+  margin-top: 1.25rem;
+}
+
+.portal-inquiry-detail-chat .inquiry-live-chat {
+  min-height: min(48dvh, 26rem);
+}
+
+.portal-inquiry-detail-chat .inquiry-live-chat-messages {
+  min-height: 12rem;
+  max-height: min(42dvh, 22rem);
+}
+
+@media (min-width: 768px) {
+  .portal-inquiry-detail-chat .inquiry-live-chat {
+    min-height: min(52dvh, 30rem);
+  }
+
+  .portal-inquiry-detail-chat .inquiry-live-chat-messages {
+    max-height: min(46dvh, 26rem);
+  }
+}
+
+.portal-inquiry-detail-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line, #2d353d) 60%, transparent);
+  padding: 1rem 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .portal-inquiry-detail-footer {
+    padding: 1rem 1.5rem;
+  }
+}
+
+.portal-inquiry-detail-footer .admin-btn,
+.portal-inquiry-detail-footer button {
+  min-height: var(--touch-target-min);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-profile-messages-thread,
+  .inquiry-live-chat-send,
+  .inquiry-live-chat-input {
+    transition: none;
+  }
+
+  .inquiry-live-chat-send:hover:not(:disabled) {
+    transform: none;
+  }
+}

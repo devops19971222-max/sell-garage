@@ -1,0 +1,226 @@
+/* Custom portal select */
+.portal-select {
+  position: relative;
+  width: 100%;
+}
+
+.portal-select-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--portal-text);
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.portal-select-trigger:hover {
+  border-color: color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-accent-soft) 35%, var(--portal-bg));
+}
+
+.portal-select.is-open .portal-select-trigger,
+.portal-select-trigger:focus-visible {
+  border-color: var(--portal-accent);
+  box-shadow: 0 0 0 3px var(--portal-accent-soft);
+  background: var(--portal-bg);
+}
+
+.portal-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.portal-select-value.is-placeholder {
+  color: var(--portal-text-muted);
+  font-weight: 400;
+}
+
+.portal-select.is-invalid .portal-select-trigger {
+  border-color: #dc2626;
+}
+
+.portal-select.is-invalid.is-open .portal-select-trigger,
+.portal-select.is-invalid .portal-select-trigger:focus-visible {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.portal-select-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  background: var(--portal-bg-muted);
+}
+
+.portal-combo-select .portal-combo-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.portal-combo-select:hover .portal-combo-trigger {
+  border-color: color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-accent-soft) 35%, var(--portal-bg));
+}
+
+.portal-combo-select.is-open .portal-combo-trigger,
+.portal-combo-select:focus-within .portal-combo-trigger {
+  border-color: var(--portal-accent);
+  box-shadow: 0 0 0 3px var(--portal-accent-soft);
+  background: var(--portal-bg);
+}
+
+.portal-combo-select.is-invalid .portal-combo-trigger {
+  border-color: #dc2626;
+}
+
+.portal-combo-select.is-invalid:focus-within .portal-combo-trigger,
+.portal-combo-select.is-invalid.is-open .portal-combo-trigger {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.portal-combo-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0.75rem 0.25rem 0.75rem 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--portal-text);
+  outline: none;
+}
+
+.portal-combo-input::placeholder {
+  color: var(--portal-text-muted);
+  font-weight: 400;
+}
+
+.portal-combo-input:disabled {
+  cursor: not-allowed;
+  color: var(--portal-text-muted);
+}
+
+.portal-combo-select:has(.portal-combo-input:disabled) .portal-combo-trigger {
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--portal-bg-muted) 80%, var(--portal-surface));
+  border-color: color-mix(in srgb, var(--portal-border) 85%, transparent);
+}
+
+.portal-combo-select:has(.portal-combo-input:disabled):hover .portal-combo-trigger,
+.portal-combo-select:has(.portal-combo-input:disabled):focus-within .portal-combo-trigger,
+.portal-combo-select:has(.portal-combo-input:disabled).is-open .portal-combo-trigger {
+  border-color: color-mix(in srgb, var(--portal-border) 85%, transparent);
+  background: color-mix(in srgb, var(--portal-bg-muted) 80%, var(--portal-surface));
+  box-shadow: none;
+}
+
+.portal-combo-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  padding: 0 0.9rem 0 0.35rem;
+  color: var(--portal-text-muted);
+  cursor: pointer;
+}
+
+.portal-combo-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.portal-combo-empty {
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-select-chevron {
+  flex-shrink: 0;
+  color: var(--portal-text-muted);
+  transition: transform 0.18s ease;
+}
+
+.portal-select-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.portal-select-menu {
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border-radius: 0.75rem;
+  border: 1px solid var(--portal-border);
+  background: var(--portal-surface);
+  box-shadow: var(--portal-shadow);
+  animation: portal-select-menu-in 0.16s ease-out;
+}
+
+.portal-select-menu--floating {
+  position: fixed;
+}
+
+@keyframes portal-select-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-select-option {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--portal-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.portal-select-option:hover {
+  background: color-mix(in srgb, var(--portal-accent-soft) 70%, var(--portal-surface));
+}
+
+.portal-select-option.is-selected {
+  background: var(--portal-accent-soft);
+  color: var(--portal-text);
+}
+
+.portal-select-option.is-selected:hover {
+  background: color-mix(in srgb, var(--portal-accent-soft) 85%, var(--portal-accent));
+}

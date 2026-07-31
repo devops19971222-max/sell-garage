@@ -1,0 +1,697 @@
+/* Back office shell: head bar + left sidebar */
+
+/* ------------------------------------------------------------------ */
+/* Dark page + nested scrollbars                                      */
+/* ------------------------------------------------------------------ */
+
+html.backoffice-route {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--steel-lt) 55%, transparent) var(--ink);
+}
+
+html.backoffice-route::-webkit-scrollbar,
+html.backoffice-route body::-webkit-scrollbar,
+.backoffice-route .backoffice-sidebar-nav::-webkit-scrollbar,
+.backoffice-route .admin-table-scroll::-webkit-scrollbar,
+.backoffice-route .admin-table-shell .overflow-x-auto::-webkit-scrollbar,
+.backoffice-route .backoffice-inquiry-notifications-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.backoffice-route::-webkit-scrollbar-track,
+html.backoffice-route body::-webkit-scrollbar-track,
+.backoffice-route .backoffice-sidebar-nav::-webkit-scrollbar-track,
+.backoffice-route .admin-table-scroll::-webkit-scrollbar-track,
+.backoffice-route .admin-table-shell .overflow-x-auto::-webkit-scrollbar-track,
+.backoffice-route .backoffice-inquiry-notifications-list::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--ink) 88%, var(--surface) 12%);
+  border-radius: 9999px;
+}
+
+html.backoffice-route::-webkit-scrollbar-thumb,
+html.backoffice-route body::-webkit-scrollbar-thumb,
+.backoffice-route .backoffice-sidebar-nav::-webkit-scrollbar-thumb,
+.backoffice-route .admin-table-scroll::-webkit-scrollbar-thumb,
+.backoffice-route .admin-table-shell .overflow-x-auto::-webkit-scrollbar-thumb,
+.backoffice-route .backoffice-inquiry-notifications-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--steel-lt) 42%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html.backoffice-route::-webkit-scrollbar-thumb:hover,
+html.backoffice-route body::-webkit-scrollbar-thumb:hover,
+.backoffice-route .backoffice-sidebar-nav::-webkit-scrollbar-thumb:hover,
+.backoffice-route .admin-table-scroll::-webkit-scrollbar-thumb:hover,
+.backoffice-route .admin-table-shell .overflow-x-auto::-webkit-scrollbar-thumb:hover,
+.backoffice-route .backoffice-inquiry-notifications-list::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 55%, var(--steel-lt));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.backoffice-route .backoffice-sidebar-nav,
+.backoffice-route .admin-table-scroll,
+.backoffice-route .admin-table-shell .overflow-x-auto,
+.backoffice-route .backoffice-inquiry-notifications-list {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--steel-lt) 55%, transparent)
+    color-mix(in srgb, var(--ink) 88%, var(--surface) 12%);
+}
+
+.backoffice-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  font-family: var(--font-geist-sans), var(--font-sans), sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backoffice-shell :where(h1, h2, h3, h4, h5, h6, strong, b, th, label, button, a) {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+.backoffice-shell :is(.font-bold, .font-semibold, .font-extrabold, .font-black, .font-medium) {
+  font-weight: 400;
+}
+
+html.backoffice-route body,
+html.backoffice-route .app-shell-bg {
+  font-family: var(--font-geist-sans), var(--font-sans), sans-serif;
+  font-weight: 400;
+}
+
+.backoffice-shell-body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex: 1;
+  position: relative;
+}
+
+.backoffice-shell-column {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.backoffice-head-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  box-shadow: none;
+  padding-top: var(--safe-top);
+}
+
+.backoffice-head-bar-inner {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem max(1rem, var(--safe-right)) 0.85rem max(1rem, var(--safe-left));
+}
+
+.backoffice-head-bar-inner:has(.backoffice-head-bar-description) {
+  min-height: 5.35rem;
+  align-items: flex-start;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+}
+
+.backoffice-head-bar-inner:has(.backoffice-head-bar-description) .backoffice-head-bar-actions {
+  padding-top: 0.15rem;
+}
+
+.backoffice-head-bar-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted) 88%, white 12%);
+}
+
+.backoffice-head-bar-copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.backoffice-head-bar-title {
+  margin-top: 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+
+.backoffice-head-bar-description {
+  margin: 0.1rem 0 0;
+  max-width: 40rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--muted) 92%, white 8%);
+}
+
+.backoffice-head-bar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.backoffice-head-bar-action {
+  min-height: 2.5rem;
+  gap: 0.45rem !important;
+  padding: 0.55rem 0.9rem !important;
+  font-size: 0.8125rem !important;
+  border-radius: 0.75rem !important;
+}
+
+.backoffice-head-bar-action svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .backoffice-head-bar-action {
+    min-height: 2.65rem;
+    padding: 0.6rem 1.05rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+.backoffice-head-bar-toggle,
+.backoffice-sidebar-toggle {
+  display: inline-flex;
+  height: var(--touch-target-min);
+  width: var(--touch-target-min);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  color: var(--paper-dk);
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backoffice-head-bar-toggle:hover,
+  .backoffice-sidebar-toggle:hover {
+    color: var(--paper);
+    border-color: rgba(224, 107, 46, 0.32);
+    background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+    transform: none;
+  }
+}
+
+.backoffice-head-bar-toggle:focus-visible,
+.backoffice-sidebar-toggle:focus-visible {
+  color: var(--paper);
+  border-color: rgba(224, 107, 46, 0.32);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .backoffice-head-bar-toggle.is-open {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .backoffice-head-bar-inner {
+    min-height: 4.75rem;
+    padding: 1rem max(1.5rem, var(--safe-right)) 1rem max(1.5rem, var(--safe-left));
+  }
+
+  .backoffice-head-bar-inner:has(.backoffice-head-bar-description) {
+    min-height: 5.75rem;
+  }
+
+  .backoffice-head-bar-title {
+    font-size: 1.2rem;
+  }
+
+  .backoffice-head-bar-inner:has(.backoffice-head-bar-description) .backoffice-head-bar-title {
+    font-size: 1.35rem;
+  }
+}
+
+.backoffice-inquiry-notifications {
+  position: relative;
+}
+
+.backoffice-inquiry-notifications-trigger {
+  position: relative;
+  width: 2.5rem !important;
+  min-width: 2.5rem !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  padding: 0 !important;
+  border-radius: 0.75rem !important;
+}
+
+.backoffice-inquiry-notifications-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .backoffice-inquiry-notifications-trigger {
+    width: 2.65rem !important;
+    min-width: 2.65rem !important;
+    height: 2.65rem !important;
+    min-height: 2.65rem !important;
+  }
+}
+
+.backoffice-inquiry-notifications-badge {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+  display: inline-flex;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 85%, transparent);
+}
+
+.backoffice-inquiry-notifications-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+  width: min(22rem, calc(100vw - 1.5rem - var(--safe-left) - var(--safe-right)));
+  max-height: min(70dvh, 28rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.backoffice-inquiry-notifications-panel-head,
+.backoffice-inquiry-notifications-panel-foot {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.backoffice-inquiry-notifications-panel-foot {
+  border-bottom: 0;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.backoffice-inquiry-notifications-list {
+  max-height: min(42dvh, 16rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+}
+
+.backoffice-inquiry-notifications-item {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-target-min);
+  text-align: left;
+  border-radius: 0.65rem;
+  padding: 0.7rem 0.75rem;
+  transition: background-color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backoffice-inquiry-notifications-item:hover {
+    background: color-mix(in srgb, var(--surface-hover) 88%, transparent);
+  }
+}
+
+.backoffice-inquiry-notifications-item:focus-visible {
+  background: color-mix(in srgb, var(--surface-hover) 88%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.backoffice-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.backoffice-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.backoffice-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: min(22rem, 88vw);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--ink) 98%, transparent);
+  transform: translateX(-100%);
+  box-shadow: none;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  transition:
+    transform 0.22s ease,
+    width 0.22s ease;
+}
+
+.backoffice-sidebar.is-open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .backoffice-sidebar-backdrop {
+    display: none;
+  }
+
+  .backoffice-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    flex-shrink: 0;
+    width: 22rem;
+    transform: translateX(0);
+    z-index: 20;
+  }
+
+  .backoffice-sidebar:not(.is-open) {
+    width: 0;
+    min-width: 0;
+    border-right-color: transparent;
+    box-shadow: none;
+    pointer-events: none;
+    overflow: hidden;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .backoffice-sidebar-backdrop {
+    display: block;
+  }
+}
+
+.backoffice-sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  padding: 0.95rem 0.85rem 1.5rem;
+}
+
+.backoffice-sidebar-top {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.9rem 0.85rem 0.25rem;
+}
+
+.backoffice-sidebar-brand-wrap {
+  position: relative;
+}
+
+.backoffice-sidebar-toggle {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  height: var(--touch-target-min);
+  width: var(--touch-target-min);
+}
+
+.backoffice-sidebar-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.85rem;
+  padding: 0.85rem 3rem 0.85rem 0.85rem;
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: none;
+  transition: border-color 0.18s ease;
+}
+
+.backoffice-sidebar-top::after {
+  content: "";
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0;
+  left: 0.85rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.backoffice-sidebar-brand:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: none;
+  box-shadow: none;
+}
+
+.backoffice-sidebar-brand-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-lt);
+}
+
+.backoffice-sidebar-brand-title {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--paper);
+}
+
+.backoffice-sidebar-brand-copy {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--muted) 86%, white 14%);
+}
+
+.backoffice-sidebar-section {
+  display: grid;
+  gap: 0.32rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 0.35rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.backoffice-sidebar-section.is-active {
+  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)),
+    rgba(255, 255, 255, 0.02);
+}
+
+.backoffice-sidebar-section-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--touch-target-min);
+  border-radius: 0.85rem;
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  color: var(--paper-dk);
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backoffice-sidebar-section-toggle:hover,
+  .backoffice-sidebar-section-toggle.is-active {
+    color: var(--paper);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+.backoffice-sidebar-section-toggle.is-active,
+.backoffice-sidebar-section-toggle:focus-visible {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.backoffice-sidebar-section-icon {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  color: var(--paper);
+}
+
+.backoffice-sidebar-section-eyebrow {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper-dk) 82%, white 18%);
+}
+
+.backoffice-sidebar-section-label {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--paper);
+}
+
+.backoffice-sidebar-section-links {
+  display: grid;
+  gap: 0.24rem;
+  padding: 0.1rem 0.1rem 0.45rem;
+}
+
+.backoffice-sidebar-section-description {
+  margin: 0;
+  padding: 0 0.55rem 0.45rem 2.85rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--paper-dk) 88%, white 12%);
+}
+
+.backoffice-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--touch-target-min);
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  padding: 0.68rem 0.8rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--paper-dk);
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .backoffice-sidebar-link:hover {
+    color: var(--paper);
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(2px);
+  }
+
+  .backoffice-sidebar-link-cta:hover {
+    color: #fff;
+    border-color: rgba(224, 107, 46, 0.45);
+    background: linear-gradient(135deg, rgba(224, 107, 46, 0.2) 0%, rgba(224, 107, 46, 0.1) 100%);
+  }
+
+  .backoffice-sidebar-link-active:hover {
+    color: var(--paper);
+    border-color: rgba(224, 107, 46, 0.3);
+    background: rgba(224, 107, 46, 0.12);
+    transform: none;
+  }
+}
+
+.backoffice-sidebar-link:focus-visible {
+  color: var(--paper);
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.backoffice-sidebar-link-cta {
+  color: var(--accent-lt);
+  border: 1px solid rgba(224, 107, 46, 0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 107, 46, 0.14) 0%,
+    rgba(224, 107, 46, 0.06) 100%
+  );
+}
+
+.backoffice-sidebar-link-active {
+  color: var(--paper);
+  border-color: rgba(224, 107, 46, 0.22);
+  background: rgba(224, 107, 46, 0.08);
+  box-shadow: none;
+}
+
+.backoffice-shell-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.backoffice-shell-content {
+  margin: 0 auto;
+  width: 100%;
+  max-width: min(90rem, 100%);
+  padding: 1.25rem max(1rem, var(--safe-right)) calc(1.75rem + var(--safe-bottom))
+    max(1rem, var(--safe-left));
+}
+
+@media (min-width: 640px) {
+  .backoffice-shell-content {
+    padding: 1.5rem max(1.5rem, var(--safe-right)) calc(2rem + var(--safe-bottom))
+      max(1.5rem, var(--safe-left));
+  }
+}
+
+@media (min-width: 1024px) {
+  .backoffice-shell-content {
+    padding: 1.75rem max(2rem, var(--safe-right)) calc(2.25rem + var(--safe-bottom))
+      max(2rem, var(--safe-left));
+  }
+}
+

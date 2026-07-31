@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "Quote" ADD COLUMN IF NOT EXISTS "customerCompany" TEXT;
+ALTER TABLE "Quote" ADD COLUMN IF NOT EXISTS "customerAddress" TEXT;
+ALTER TABLE "Quote" ADD COLUMN IF NOT EXISTS "customerCity" TEXT;
+ALTER TABLE "Quote" ADD COLUMN IF NOT EXISTS "customerState" CHAR(2);
+ALTER TABLE "Quote" ADD COLUMN IF NOT EXISTS "customerZipCode" TEXT;
+ALTER TABLE "Quote" ADD COLUMN IF NOT EXISTS "customerInteriorNumber" TEXT;

@@ -1,0 +1,322 @@
+/* Back office — transparent glass surfaces + vivid accents */
+
+html.backoffice-route {
+  --accent: #f97316;
+  --accent-lt: #fb923c;
+  --accent-dk: #ea580c;
+  --success: #22c55e;
+  --danger: #f43f5e;
+  --ring: rgba(249, 115, 22, 0.48);
+  --bo-glass: rgba(14, 16, 20, 0.52);
+  --bo-glass-raised: rgba(22, 24, 30, 0.58);
+  --bo-glass-strong: rgba(10, 12, 16, 0.72);
+  --bo-border: rgba(255, 255, 255, 0.1);
+  --bo-border-soft: rgba(255, 255, 255, 0.06);
+  --bo-glow-accent: rgba(249, 115, 22, 0.35);
+  --bo-glow-success: rgba(34, 197, 94, 0.35);
+  --bo-glow-danger: rgba(244, 63, 94, 0.35);
+  --bo-glow-purple: rgba(168, 85, 247, 0.35);
+}
+
+.backoffice-shell {
+  color: var(--paper);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shell chrome                                                        */
+/* ------------------------------------------------------------------ */
+
+.backoffice-shell .backoffice-sidebar {
+  border-right-color: var(--bo-border-soft);
+  background: color-mix(in srgb, var(--bo-glass-strong) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.backoffice-shell .backoffice-sidebar-brand {
+  border-color: var(--bo-border);
+  background: color-mix(in srgb, var(--bo-glass-raised) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 24px rgba(249, 115, 22, 0.06);
+}
+
+.backoffice-shell .backoffice-sidebar-brand-eyebrow {
+  color: var(--accent-lt);
+  text-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
+}
+
+.backoffice-shell .backoffice-sidebar-section {
+  border-color: var(--bo-border-soft);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.backoffice-shell .backoffice-sidebar-section.is-active {
+  border-color: rgba(249, 115, 22, 0.22);
+  background:
+    linear-gradient(180deg, rgba(249, 115, 22, 0.08), rgba(255, 255, 255, 0.02)),
+    rgba(255, 255, 255, 0.02);
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.06);
+}
+
+.backoffice-shell .backoffice-sidebar-section-icon {
+  border-color: rgba(249, 115, 22, 0.2);
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--accent-lt);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.12);
+}
+
+.backoffice-shell .backoffice-sidebar-link {
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.backoffice-shell .backoffice-sidebar-link:hover {
+  border-color: var(--bo-border-soft);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--paper);
+}
+
+.backoffice-shell .backoffice-sidebar-link-active {
+  color: #ffd7b0;
+  border-color: rgba(249, 115, 22, 0.4);
+  background:
+    linear-gradient(90deg, rgba(249, 115, 22, 0.22), rgba(249, 115, 22, 0.08));
+  box-shadow:
+    inset 3px 0 0 var(--accent),
+    0 0 22px rgba(249, 115, 22, 0.18);
+}
+
+.backoffice-shell .backoffice-sidebar-link-active svg {
+  color: var(--accent-lt);
+  filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.55));
+}
+
+.backoffice-shell .backoffice-head-bar {
+  border-bottom-color: var(--bo-border-soft);
+  background: color-mix(in srgb, var(--bo-glass-strong) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.backoffice-shell .backoffice-head-bar-toggle,
+.backoffice-shell .backoffice-sidebar-toggle,
+.backoffice-shell .backoffice-head-bar-action,
+.backoffice-shell .admin-logout-button,
+.backoffice-shell .backoffice-theme-toggle {
+  border-color: var(--bo-border) !important;
+  background: color-mix(in srgb, var(--bo-glass-raised) 75%, transparent) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.backoffice-shell .backoffice-head-bar-action:hover,
+.backoffice-shell .admin-logout-button:hover,
+.backoffice-shell .backoffice-theme-toggle:hover,
+.backoffice-shell .backoffice-head-bar-toggle:hover,
+.backoffice-shell .backoffice-sidebar-toggle:hover {
+  border-color: rgba(249, 115, 22, 0.45) !important;
+  background: rgba(249, 115, 22, 0.12) !important;
+  color: var(--paper);
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.16);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards, panels, inputs                                               */
+/* ------------------------------------------------------------------ */
+
+.backoffice-shell .admin-card,
+.backoffice-shell .admin-card-glass,
+.backoffice-shell .login-summary-card,
+.backoffice-shell .login-history-card > .admin-table-shell--nested,
+.backoffice-shell .dashboard-kpi-card,
+.backoffice-shell .backoffice-dashboard-hero,
+.backoffice-shell .backoffice-dashboard-workspace-card,
+.backoffice-shell .backoffice-dashboard-master-item {
+  border-color: var(--bo-border) !important;
+  background: color-mix(in srgb, var(--bo-glass) 90%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 36px -28px rgba(0, 0, 0, 0.75) !important;
+}
+
+.backoffice-shell .admin-list-card,
+.backoffice-shell .admin-workspace,
+.backoffice-shell .admin-card:has(.admin-table-shell),
+.backoffice-shell .admin-card:has(.admin-data-table) {
+  border-color: var(--bo-border) !important;
+  background: color-mix(in srgb, var(--bo-glass) 88%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 14px 40px -30px rgba(0, 0, 0, 0.8) !important;
+}
+
+.backoffice-shell .admin-table-shell {
+  border: none;
+  background: transparent;
+}
+
+.backoffice-shell .admin-input,
+.backoffice-shell .admin-select,
+.backoffice-shell .admin-textarea,
+.backoffice-shell .field-input,
+.backoffice-shell .login-history-search-input,
+.backoffice-shell .login-history-tool-btn {
+  border-color: var(--bo-border) !important;
+  background-color: color-mix(in srgb, var(--bo-glass-raised) 80%, transparent) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.backoffice-shell select.admin-input,
+.backoffice-shell select.admin-table-pagination-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23c4c9d1' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.45rem center !important;
+  background-size: 0.85rem 0.85rem !important;
+}
+
+.backoffice-shell .admin-input:focus,
+.backoffice-shell .login-history-search-input:focus {
+  border-color: rgba(249, 115, 22, 0.55) !important;
+  box-shadow:
+    0 0 0 3px rgba(249, 115, 22, 0.18),
+    0 0 18px rgba(249, 115, 22, 0.12);
+}
+
+.backoffice-shell .login-history-tool-btn:hover,
+.backoffice-shell .login-history-tool-btn.is-active,
+.backoffice-shell .admin-toolbar-btn:hover,
+.backoffice-shell .admin-toolbar-btn.is-active {
+  border-color: rgba(249, 115, 22, 0.45) !important;
+  background: rgba(249, 115, 22, 0.14) !important;
+  color: var(--paper);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.14);
+}
+
+.backoffice-shell .login-history-popover-panel,
+.backoffice-shell .login-history-row-menu-panel,
+.backoffice-shell .admin-th-filter-panel {
+  border-color: var(--bo-border) !important;
+  background: color-mix(in srgb, var(--bo-glass-strong) 94%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px -20px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Table chrome                                                        */
+/* ------------------------------------------------------------------ */
+
+.backoffice-shell .admin-table-shell .admin-data-table thead th {
+  background: color-mix(in srgb, var(--bo-glass-strong) 82%, transparent);
+  border-bottom-color: var(--bo-border);
+}
+
+.backoffice-shell .admin-data-table tbody td {
+  border-bottom-color: var(--bo-border-soft);
+}
+
+.backoffice-shell .admin-data-table tbody tr:hover td {
+  background: rgba(249, 115, 22, 0.04);
+}
+
+.backoffice-shell .admin-table-toolbar--pagination {
+  background: color-mix(in srgb, var(--bo-glass-strong) 80%, transparent);
+  border-top-color: var(--bo-border-soft);
+}
+
+.backoffice-shell .admin-table-pagination-page-btn.is-active {
+  color: #fb923c;
+  border-color: #f97316 !important;
+  background: rgba(249, 115, 22, 0.1) !important;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.22);
+}
+
+/* ------------------------------------------------------------------ */
+/* Badges & status — vivid                                             */
+/* ------------------------------------------------------------------ */
+
+.backoffice-shell .admin-status-badge.is-success,
+.backoffice-shell .login-history-card .admin-status-badge.is-success {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.2);
+}
+
+.backoffice-shell .admin-status-badge.is-danger,
+.backoffice-shell .login-history-card .admin-status-badge.is-danger {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.22);
+}
+
+.backoffice-shell .admin-status-badge.is-accent {
+  border-color: rgba(249, 115, 22, 0.45);
+  background: rgba(249, 115, 22, 0.18);
+  color: #fdba74;
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.2);
+}
+
+.backoffice-shell .admin-stat-chip.is-accent {
+  border-color: rgba(249, 115, 22, 0.4);
+  background: rgba(249, 115, 22, 0.14);
+  color: #fdba74;
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.12);
+}
+
+.backoffice-shell .login-history-device {
+  border-color: var(--bo-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d1d5db;
+}
+
+.backoffice-shell .login-history-toolbar {
+  background: color-mix(in srgb, var(--bo-glass-raised) 45%, transparent);
+  border-bottom-color: var(--bo-border-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dashboard accents                                                   */
+/* ------------------------------------------------------------------ */
+
+.backoffice-shell .dashboard-kpi-card:hover,
+.backoffice-shell .login-summary-card:hover,
+.backoffice-shell .backoffice-dashboard-workspace-card:hover,
+.backoffice-shell .backoffice-dashboard-quick-action:hover {
+  border-color: rgba(249, 115, 22, 0.4) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 28px rgba(249, 115, 22, 0.12),
+    0 16px 40px -28px rgba(0, 0, 0, 0.8) !important;
+}
+
+.backoffice-shell .backoffice-dashboard-attention {
+  border-color: rgba(249, 115, 22, 0.35);
+  background:
+    linear-gradient(135deg, rgba(249, 115, 22, 0.14), transparent 55%),
+    color-mix(in srgb, var(--bo-glass) 90%, transparent);
+  box-shadow: 0 0 32px rgba(249, 115, 22, 0.1);
+}
+
+.backoffice-shell .backoffice-dashboard-quick-action.is-primary {
+  border-color: rgba(249, 115, 22, 0.55);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.92), rgba(234, 88, 12, 0.88));
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.28);
+}
+
+.backoffice-shell .backoffice-inquiry-notifications-badge,
+.backoffice-shell [class*="notification"] .bg-danger,
+.backoffice-shell .backoffice-inquiry-count {
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.45);
+}

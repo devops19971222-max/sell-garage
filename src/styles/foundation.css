@@ -1,0 +1,118 @@
+:root {
+  --steel: #3a4148;
+  --steel-dk: #23282d;
+  --steel-lt: #5b646d;
+  --ink: #0c0f12;
+  --surface: #151a1f;
+  --surface-raised: #1c2228;
+  --surface-hover: #242b32;
+  --paper: #f3f1ec;
+  --paper-dk: #a8b0b8;
+  --muted: #7a848d;
+  --accent: #e06b2e;
+  --accent-lt: #f0884a;
+  --accent-dk: #c4561f;
+  --line: #2d353d;
+  --line-strong: #3d4751;
+  --success: #3ecf8e;
+  --danger: #f07178;
+  --ring: rgba(224, 107, 46, 0.45);
+
+  /* iPad / PWA safe areas (0 when not applicable) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Tablet-oriented layout tokens */
+  --bp-tablet: 768px;
+  --bp-tablet-lg: 1024px;
+  --touch-target-min: 2.75rem;
+}
+
+@theme inline {
+  --color-steel: var(--steel);
+  --color-steel-dk: var(--steel-dk);
+  --color-steel-lt: var(--steel-lt);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-paper: var(--paper);
+  --color-paper-dk: var(--paper-dk);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-lt: var(--accent-lt);
+  --color-accent-dk: var(--accent-dk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* Prefer tap feedback over sticky hover states on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+.admin-shell-bg {
+  background: var(--ink);
+}
+
+.admin-card {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 0.85rem;
+  box-shadow: none;
+}
+
+.admin-card-glass {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--surface-raised) 78%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 62%, transparent) 100%
+  );
+  padding: 0.3rem;
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 24px 60px -32px rgba(0, 0, 0, 0.75);
+}
+
+.portal-shell-header,
+.admin-shell-header {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%),
+    color-mix(in srgb, var(--ink) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 10px 40px -24px rgba(0, 0, 0, 0.75);
+}
+

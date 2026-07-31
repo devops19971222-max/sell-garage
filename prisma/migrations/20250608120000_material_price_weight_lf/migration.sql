@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "MaterialPrice" ADD COLUMN "weightLf" DOUBLE PRECISION NOT NULL DEFAULT 0;

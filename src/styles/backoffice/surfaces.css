@@ -1,0 +1,331 @@
+/* Back office: transparent tables and list surfaces */
+.backoffice-shell .admin-list-card,
+.backoffice-shell .admin-workspace,
+.backoffice-shell .admin-card:has(.admin-table-shell),
+.backoffice-shell .admin-card:has(.admin-data-table) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.backoffice-shell .admin-list-card.accent-top-line::before,
+.backoffice-shell .admin-workspace.accent-top-line::before,
+.backoffice-shell .admin-card:has(.admin-table-shell).accent-top-line::before,
+.backoffice-shell .admin-card:has(.admin-data-table).accent-top-line::before {
+  display: none;
+}
+
+.backoffice-shell .admin-table-shell {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.backoffice-shell .admin-table-shell .admin-data-table thead th {
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  background: rgba(12, 15, 18, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.backoffice-shell .admin-data-table--header-filters thead th.col-filterable:has(.is-active) {
+  background: rgba(12, 15, 18, 0.78);
+}
+
+.backoffice-shell .admin-data-table tbody td {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.backoffice-shell .admin-data-table tbody tr:nth-child(even) td {
+  background: transparent;
+}
+
+.backoffice-shell .admin-data-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.backoffice-shell .admin-data-table tbody tr.is-editing td {
+  background: rgba(224, 107, 46, 0.04);
+}
+
+.backoffice-shell .admin-table-toolbar {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.backoffice-shell .admin-table-toolbar--pagination {
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  background: rgba(12, 15, 18, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: none;
+}
+
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-btn,
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-select,
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-goto-input {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-icon-btn:hover:not(:disabled),
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-page-btn:hover:not(.is-active),
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.backoffice-shell .admin-table-toolbar--pagination .admin-table-pagination-page-btn.is-active {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 107, 46, 0.24),
+    rgba(224, 107, 46, 0.12)
+  );
+}
+
+.backoffice-shell .admin-workspace-nav {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.backoffice-shell .admin-form-panel {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.backoffice-shell .admin-empty-state {
+  border-color: transparent;
+  background: transparent;
+}
+
+.backoffice-shell .admin-table-loading {
+  background: transparent;
+}
+
+.backoffice-shell .calculator-workspace {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Quote / calculator line-item sections keep a clear card edge. */
+.backoffice-shell .calculator-line-items-card {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--surface-raised) 82%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 68%, transparent) 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 18px 48px -30px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+}
+
+.backoffice-shell .calculator-line-items-card > .border-b {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.backoffice-shell .calculator-line-items-table tfoot td {
+  background: transparent;
+  border-top-color: rgba(255, 255, 255, 0.05);
+}
+
+.portal-nav-track,
+.admin-nav-track {
+  padding: 0.3rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.portal-nav-link,
+.admin-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.portal-nav-link:hover,
+.admin-nav-link:hover {
+  color: var(--paper-dk);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.portal-nav-link-cta {
+  color: var(--accent-lt);
+  border: 1px solid rgba(224, 107, 46, 0.32);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 107, 46, 0.18) 0%,
+    rgba(224, 107, 46, 0.07) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.portal-nav-link-cta:hover {
+  color: #fff;
+  border-color: rgba(224, 107, 46, 0.5);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 107, 46, 0.32) 0%,
+    rgba(224, 107, 46, 0.14) 100%
+  );
+}
+
+.portal-nav-link-active,
+.admin-nav-link-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent-lt), var(--accent-dk));
+  box-shadow:
+    0 8px 22px -12px rgba(224, 107, 46, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.portal-nav-link-active:hover,
+.admin-nav-link-active:hover {
+  color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-lt) 92%, white), var(--accent-dk));
+}
+
+.portal-header-badge,
+.admin-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 107, 46, 0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(224, 107, 46, 0.14) 0%,
+    rgba(224, 107, 46, 0.05) 100%
+  );
+  padding: 0.4rem 0.8rem;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-lt);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.portal-brand-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent-lt) 90%, transparent);
+}
+
+.portal-brand-title {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.portal-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.portal-page-header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.portal-page-eyebrow,
+.calculator-page-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-lt);
+}
+
+.portal-page-title,
+.calculator-page-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.portal-page-icon,
+.calculator-page-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(224, 107, 46, 0.35);
+  background: linear-gradient(135deg, rgba(224, 107, 46, 0.22), rgba(224, 107, 46, 0.08));
+  box-shadow: 0 8px 24px -12px rgba(224, 107, 46, 0.55);
+  font-size: 1.1rem;
+  color: var(--accent-lt);
+}
+
+.portal-page-description,
+.calculator-page-description {
+  margin: 0.65rem 0 0;
+  max-width: 42rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--muted) 92%, var(--paper));
+}
+
+.admin-stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(224, 107, 46, 0.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 20px 48px -28px rgba(224, 107, 46, 0.35);
+}
+
+.admin-stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(224, 107, 46, 0.45), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.admin-stat-card:hover::before {
+  opacity: 1;
+}
+

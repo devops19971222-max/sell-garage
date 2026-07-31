@@ -1,0 +1,731 @@
+/* ------------------------------------------------------------------ */
+/* Portal payment                                                      */
+/* ------------------------------------------------------------------ */
+
+.portal-payment-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 0% -10%, color-mix(in srgb, var(--portal-gold) 22%, transparent), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, color-mix(in srgb, var(--portal-accent) 12%, transparent), transparent 50%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--portal-bg-muted) 55%, transparent), transparent 45%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--portal-bg-muted) 70%, var(--portal-bg)) 0%,
+      var(--portal-bg) 28rem
+    );
+}
+
+.portal-payment-page-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.portal-payment-back {
+  width: fit-content;
+  animation: portal-payment-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portal-payment-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: portal-payment-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.portal-payment-step {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--steel-lt) 22%, var(--portal-border));
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--portal-surface) 88%, transparent);
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-step.is-complete {
+  color: var(--portal-text);
+  border-color: color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-accent-soft) 45%, var(--portal-surface));
+}
+
+.portal-payment-step.is-current {
+  color: var(--portal-text);
+  border-color: color-mix(in srgb, var(--portal-accent) 45%, var(--portal-border));
+  background: var(--portal-surface);
+  box-shadow:
+    var(--portal-shadow-sm),
+    inset 0 1px 0 color-mix(in srgb, var(--portal-text) 6%, transparent);
+}
+
+.portal-payment-step-marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.375rem;
+  background: var(--portal-bg-muted);
+  color: inherit;
+}
+
+.portal-payment-step.is-complete .portal-payment-step-marker,
+.portal-payment-step.is-current .portal-payment-step-marker {
+  color: #fff;
+  background: var(--portal-accent);
+  box-shadow: none;
+}
+
+.portal-payment-step-marker svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.portal-payment-step-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.portal-payment-step-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.portal-payment-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 0.9fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  animation: portal-payment-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.portal-payment-hero:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+.portal-payment-hero-copy {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 0.25rem 0;
+}
+
+.portal-payment-kicker {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-notice {
+  margin: 0.25rem 0 0;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-accent-soft) 55%, var(--portal-surface));
+  font-size: 0.875rem;
+  color: var(--portal-text);
+}
+
+.portal-payment-amount-card {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: center;
+  padding: 1.5rem 1.35rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 32%, var(--portal-border));
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--portal-accent) 18%, transparent), transparent 48%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--portal-accent-soft) 35%, var(--portal-surface)) 0%,
+      var(--portal-surface) 100%
+    );
+  box-shadow:
+    0 22px 44px -28px color-mix(in srgb, var(--portal-accent) 45%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--portal-text) 6%, transparent);
+}
+
+.portal-payment-amount-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--portal-accent-hover) 0%,
+    var(--portal-accent) 42%,
+    color-mix(in srgb, var(--portal-accent) 35%, var(--steel-lt)) 100%
+  );
+  pointer-events: none;
+}
+
+.portal-payment-amount-label {
+  position: relative;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--portal-accent);
+}
+
+.portal-payment-amount-value {
+  position: relative;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--portal-text);
+}
+
+.portal-payment-amount-note {
+  position: relative;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-amount-bar {
+  position: relative;
+  margin-top: 0.85rem;
+  height: 0.35rem;
+  border-radius: 0.15rem;
+  background: color-mix(in srgb, var(--portal-accent-soft) 55%, var(--portal-bg-muted));
+  overflow: hidden;
+}
+
+.portal-payment-amount-bar-fill {
+  display: block;
+  height: 100%;
+  width: 10%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--portal-accent), var(--portal-accent-hover));
+  animation: portal-payment-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.portal-payment-panel {
+  position: relative;
+  display: grid;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--steel-lt) 22%, var(--portal-border));
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--portal-bg-muted) 45%, var(--portal-surface)) 0%,
+      var(--portal-surface) 6rem
+    );
+  box-shadow:
+    var(--portal-shadow-sm),
+    inset 0 1px 0 color-mix(in srgb, var(--portal-text) 5%, transparent);
+  animation: portal-payment-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.portal-payment-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--portal-accent-hover) 0%,
+    var(--portal-accent) 42%,
+    color-mix(in srgb, var(--portal-accent) 35%, var(--steel-lt)) 100%
+  );
+  pointer-events: none;
+}
+
+.portal-payment-panel-header {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.portal-payment-panel-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--portal-text);
+}
+
+.portal-payment-panel-lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: 0.5rem;
+  background: var(--portal-bg-muted);
+  border: 1px solid var(--portal-border);
+}
+
+.portal-payment-tab {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--portal-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.portal-payment-tab svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.portal-payment-tab:hover {
+  color: var(--portal-text);
+}
+
+.portal-payment-tab-active {
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  box-shadow: var(--portal-shadow-sm);
+}
+
+.portal-payment-tab-active svg {
+  color: var(--portal-accent);
+}
+
+.portal-payment-tab-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.portal-payment-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.portal-payment-submit {
+  width: 100%;
+  min-height: 3.15rem;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+}
+
+.portal-payment-secure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-secure svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--portal-accent);
+}
+
+.portal-payment-muted {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-skeleton {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.portal-payment-error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #b42318;
+}
+
+.portal-payment-success {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #027a48;
+}
+
+.portal-payment-success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, #027a48 22%, var(--portal-border));
+  background: color-mix(in srgb, #ecfdf3 40%, var(--portal-surface));
+}
+
+.portal-payment-success-banner svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.portal-payment-status-panel {
+  gap: 1.5rem;
+}
+
+.portal-payment-status-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.portal-payment-status-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  color: #027a48;
+  background: color-mix(in srgb, #ecfdf3 55%, var(--portal-surface));
+  border: 1px solid color-mix(in srgb, #027a48 22%, var(--portal-border));
+  animation: portal-payment-pop 0.55s cubic-bezier(0.22, 1.2, 0.32, 1) 0.2s both;
+}
+
+.portal-payment-status-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.portal-payment-status-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--portal-text);
+}
+
+.portal-payment-status-lead {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-receipt {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--portal-border);
+  background: color-mix(in srgb, var(--portal-bg-muted) 55%, var(--portal-surface));
+  overflow: hidden;
+}
+
+.portal-payment-receipt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--portal-border);
+}
+
+.portal-payment-receipt-row:last-child {
+  border-bottom: none;
+}
+
+.portal-payment-receipt-row dt {
+  font-size: 0.875rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-receipt-row dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--portal-text);
+  text-align: right;
+  word-break: break-word;
+}
+
+.portal-payment-status-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 20rem;
+  min-height: 3.15rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.975rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.portal-payment-status-action-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.portal-payment-status-action:hover .portal-payment-status-action-icon {
+  transform: translateX(3px);
+}
+
+.portal-payment-status-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--portal-border);
+}
+
+.portal-payment-instructions {
+  display: grid;
+  gap: 1rem;
+}
+
+.portal-payment-instructions-lead,
+.portal-payment-instructions-hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-instructions-hint {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--portal-bg-muted);
+  border: 1px dashed color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+}
+
+.portal-payment-instructions-section {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.portal-payment-instructions-section-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--portal-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portal-payment-instructions-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--portal-surface);
+}
+
+.portal-payment-instructions-row {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--portal-border);
+}
+
+.portal-payment-instructions-row:last-child {
+  border-bottom: none;
+}
+
+.portal-payment-instructions-row dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--portal-text-muted);
+}
+
+.portal-payment-instructions-row dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--portal-text);
+  word-break: break-word;
+}
+
+.portal-payment-instructions-value {
+  min-width: 0;
+}
+
+.portal-payment-copy-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.375rem;
+  background: var(--portal-bg-muted);
+  color: var(--portal-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.portal-payment-copy-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.portal-payment-copy-btn:hover {
+  color: var(--portal-accent);
+  border-color: color-mix(in srgb, var(--portal-accent) 35%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-accent-soft) 50%, var(--portal-surface));
+}
+
+.portal-payment-instructions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@keyframes portal-payment-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.85rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portal-payment-bar {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 10%;
+  }
+}
+
+@keyframes portal-payment-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .portal-payment-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-payment-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-payment-step-label {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-payment-tabs {
+    flex-direction: column;
+  }
+
+  .portal-payment-instructions-actions {
+    flex-direction: column;
+  }
+
+  .portal-payment-instructions-actions .portal-btn-primary,
+  .portal-payment-instructions-actions .portal-btn-secondary {
+    width: 100%;
+  }
+
+  .portal-payment-instructions-row dd {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero-image {
+    animation: none;
+    transform: none;
+  }
+
+  .portal-hero-scroll-icon {
+    animation: none;
+  }
+
+  .portal-product-card:hover,
+  .portal-product-card:hover .portal-product-card-media img,
+  .portal-showcase-card:hover,
+  .portal-showcase-card:hover .portal-showcase-card-media img {
+    transform: none;
+  }
+
+  .portal-payment-back,
+  .portal-payment-steps,
+  .portal-payment-hero,
+  .portal-payment-panel,
+  .portal-payment-amount-bar-fill,
+  .portal-payment-status-icon {
+    animation: none !important;
+  }
+}

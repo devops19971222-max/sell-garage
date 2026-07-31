@@ -1,0 +1,11 @@
+import { requireBackofficeAuth } from "@/lib/admin-auth";
+
+export default async function BackofficePortalMgmtLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  await requireBackofficeAuth();
+
+  return children;
+}

@@ -1,0 +1,20 @@
+export type QuoteListItem = {
+  id: string;
+  reference: string;
+  streetName: string | null;
+  exteriorNumber: string | null;
+  city: string | null;
+  state: string | null;
+  zipCode: string | null;
+  customerName: string | null;
+  telephone: string | null;
+  email: string | null;
+  productCode: string;
+  structureType: string;
+  parkingSpaces: number;
+  sellingPriceUsd: number | null;
+  status: string;
+  createdAt?: string;
+  createdAtLabel?: string;
+  portalUser?: { name: string; email: string; blocked?: boolean } | null;
+};
